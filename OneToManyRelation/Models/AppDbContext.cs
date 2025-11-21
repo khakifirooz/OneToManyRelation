@@ -7,6 +7,7 @@ public class AppDbContext : DbContext
 {
     public DbSet<Author> Authors { get; set; }
     public DbSet<Book> Books { get; set; }
+    public DbSet<Employee> Employees { get; set; }
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         var configBulder = new ConfigurationBuilder();
@@ -16,11 +17,11 @@ public class AppDbContext : DbContext
         optionsBuilder.UseSqlServer(connectionString);
     }
 
-    //override protected void OnModelCreating(ModelBuilder modelBuilder)
-    //{
-    //    modelBuilder.Entity<Employee>()
-    //        .HasOne(e => e.ContactInfo)
-    //        .WithOne(c => c.Employee)
-    //        .HasForeignKey<ContactInfo>(c => c.EmployeeId);
-    //}
+    override protected void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        //modelBuilder.Entity<Employee>()
+        //    .HasOne(e => e.ContactInfo)
+        //    .WithOne(c => c.Employee)
+        //    .HasForeignKey<ContactInfo>(c => c.EmployeeId);
+    }
 }

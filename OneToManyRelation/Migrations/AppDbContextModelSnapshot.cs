@@ -64,6 +64,32 @@ namespace OneToManyRelation.Migrations
                     b.ToTable("Books");
                 });
 
+            modelBuilder.Entity("OneToManyRelation.Models.Employee", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Family")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("ManagerId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ManagerId");
+
+                    b.ToTable("Employees");
+                });
+
             modelBuilder.Entity("OneToManyRelation.Models.Book", b =>
                 {
                     b.HasOne("OneToManyRelation.Models.Author", "Author")
@@ -75,9 +101,23 @@ namespace OneToManyRelation.Migrations
                     b.Navigation("Author");
                 });
 
+            modelBuilder.Entity("OneToManyRelation.Models.Employee", b =>
+                {
+                    b.HasOne("OneToManyRelation.Models.Employee", "Manager")
+                        .WithMany("Subordinates")
+                        .HasForeignKey("ManagerId");
+
+                    b.Navigation("Manager");
+                });
+
             modelBuilder.Entity("OneToManyRelation.Models.Author", b =>
                 {
                     b.Navigation("Books");
+                });
+
+            modelBuilder.Entity("OneToManyRelation.Models.Employee", b =>
+                {
+                    b.Navigation("Subordinates");
                 });
 #pragma warning restore 612, 618
         }
